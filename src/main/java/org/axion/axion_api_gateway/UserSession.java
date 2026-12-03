@@ -58,14 +58,14 @@ public class UserSession {
             throw new RuntimeException("Cannot load auth config", e);
         }
         Request request = new Request.Builder()
-                .url("http://localhost:" + authServiceConfig.port() + "/users/logged-in")
+                .url("http://" + authServiceConfig.host() + ":" + authServiceConfig.port() + "/users/logged-in")
                 .get()
                 .header("Authorization", "Bearer " + token)
                 .build();
 
         try (Response response = client.newCall(request).execute()) {
             if (response.isSuccessful() && response.body() != null) {
-                log.info("Validation successful for user ID: {}", token);
+                log.info("Token validation successful");
                 return parseUserDTO(response.body().string());
             }
             if (response.code() == 401) {

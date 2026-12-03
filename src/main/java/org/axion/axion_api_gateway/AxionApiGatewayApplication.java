@@ -30,6 +30,10 @@ public class AxionApiGatewayApplication {
                                                     "http://localhost:5173",
                                                     "https://localhost:7065"
                                             );
+                                            String devUiOrigin = System.getenv("DEV_UI_ORIGIN");
+                                            if (devUiOrigin != null && !devUiOrigin.isBlank()) {
+                                                rule.allowHost(devUiOrigin);
+                                            }
                                             rule.allowCredentials = true;
                                         }
                                 )))
