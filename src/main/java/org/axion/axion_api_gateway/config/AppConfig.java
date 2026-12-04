@@ -20,7 +20,12 @@ public class AppConfig {
                         entry -> {
                             String serviceName = entry.getKey();
                             Config serviceConfig = servicesConfig.getConfig(serviceName);
-                            return new ServiceConfig(serviceConfig.getInt("port"));
+                            String envName = serviceName.toUpperCase().replace('-', '_') + "_HOST";
+                            String host = System.getenv().getOrDefault(
+                                    envName,
+                                    serviceConfig.hasPath("host") ? serviceConfig.getString("host") : "localhost"
+                            );
+                            return new ServiceConfig(host, serviceConfig.getInt("port"));
                         }
                 ));
     }

@@ -26,7 +26,7 @@ public class RequestHandler {
         String targetPath = ctx.path().replace("/api/", "");
         String targetServiceName = targetPath.split("/")[0];
         ServiceConfig serviceConfig = appConfig.getServiceConfig(targetServiceName);
-        String url = String.format("http://localhost:%s/%s", serviceConfig.port(), targetPath.replace(targetServiceName + "/", ""));
+        String url = String.format("http://%s:%s/%s", serviceConfig.host(), serviceConfig.port(), targetPath.replace(targetServiceName + "/", ""));
         return url + (ctx.queryString() != null ? "?" + ctx.queryString() : "");
     }
 
